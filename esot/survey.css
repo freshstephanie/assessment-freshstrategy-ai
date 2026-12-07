@@ -1,0 +1,78 @@
+/* ESOT survey additions on top of the AI Readiness style.css */
+
+/* Fresh Strategy logo (charcoal + mint chevrons) */
+.brand-logo { height: 30px; }
+@media (max-width: 480px) { .brand-logo { height: 24px; } }
+
+/* multi-select: square tick instead of round */
+.answer--multi .answer-tick { border-radius: 6px; }
+
+/* open text answers */
+.answer-textarea {
+  width: 100%; min-height: 150px; resize: vertical;
+  font-family: inherit; font-size: 1rem; line-height: 1.5; color: var(--charcoal);
+  background: var(--white); border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  padding: 14px 16px; transition: border-color .15s ease, box-shadow .15s ease;
+}
+.answer-textarea:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 3px var(--mint-soft); }
+.answer-optional { font-size: 0.9rem; color: var(--purple-70); margin: 10px 0 0; }
+
+/* "Other" free-text field under a choice list */
+.other-input {
+  font-family: inherit; font-size: 1rem; color: var(--charcoal);
+  background: var(--white); border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  padding: 13px 15px; width: 100%;
+}
+.other-input:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 3px var(--mint-soft); }
+
+/* sub-question inside one screen (Q3 tools + account type) */
+.subq-title {
+  font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.05rem; font-weight: 600; color: var(--purple); margin: 26px 0 10px;
+}
+
+/* question heading takes focus for screen readers; no visible ring needed */
+.qcard-stem:focus { outline: none; }
+
+.screen--results .result-hero { padding-top: clamp(40px, 8vw, 90px); }
+
+/* Intro: wider text blocks, fewer line breaks (her ask 07.12) */
+.intro-inner { max-width: 1120px; }
+.lede { max-width: 860px; }
+.expect { max-width: 1040px; }
+.expect-item p { max-width: 320px; }
+.fineprint { max-width: 860px; }
+
+/* UX/UI review 07.12 (expert picks 1B 2A 3A 4A 5A + plain fixes) */
+/* 1B: the three promises as a one-line checklist */
+.expect { grid-template-columns: 1fr; max-width: 600px; gap: 22px; margin-left: auto; margin-right: auto; }
+.expect-item { display: flex; align-items: center; gap: 18px; text-align: left; }
+.expect-num { flex-shrink: 0; margin-bottom: 0; width: 50px; height: 50px; font-size: 1.3rem; }
+.expect-item p { margin: 0; max-width: none; }
+/* 2A: no number badge next to the question (the counter at the top says it) */
+.qcard-index { display: none; }
+/* 3A: slimmer answer cards so Next fits on a laptop screen */
+.stage { padding-top: 28px; }
+.progress-track { margin-bottom: 24px; }
+.qcard { margin-bottom: 18px; }
+.answers { gap: 8px; }
+.answer { padding: 12px 18px; }
+.nav-row { margin-top: 22px; }
+/* 4A: ticked answer = purple box, white tick; unticked box border readable */
+.answer-tick { border-color: #8C8496; }
+.answer.is-selected .answer-tick { background: var(--purple); border-color: var(--purple); color: #fff; }
+/* "up to three" reached: other answers look unavailable */
+.answer.is-capped { opacity: 0.45; cursor: not-allowed; }
+.answer.is-capped:hover { border-color: var(--line); box-shadow: none; }
+/* 5A + layout bug: on phones no section strip, and the top never stretches */
+.wizard-body { align-content: start; }
+@media (max-width: 860px) { .stepper { display: none; } }
+/* lone last word in question titles */
+.qcard-stem { text-wrap: balance; }
+.nowrap { white-space: nowrap; }
+/* keyboard focus: purple ring, mint halo */
+.answer:focus-visible, .btn:focus-visible, .navbtn:focus-visible { outline: 3px solid var(--purple); outline-offset: 2px; box-shadow: 0 0 0 6px var(--mint-soft); }
+.answer-textarea:focus, .other-input:focus { border-color: var(--purple); box-shadow: 0 0 0 3px var(--mint-soft); }
+/* send failure: its own visible style, space above Send again */
+.submit-note.is-error { color: #A3261B; font-weight: 600; }
+#resendBtn { margin-top: 18px; }
